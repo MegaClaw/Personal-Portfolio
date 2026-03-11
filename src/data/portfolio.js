@@ -69,4 +69,15 @@ export const projects = [
     highlight: "Hackathon · Smart India Hackathon",
     color: "#fb923c",
   },
+  {
+  id: 3,
+  title: "AI Resume & Job Matching Platform",
+  description: "Full-stack platform that uses AI to parse resumes, match them against job descriptions, and provide detailed compatibility scores with skill gap analysis and actionable suggestions.",
+  tags: ["React", "Node.js", "Express", "MongoDB", "Gemini AI", "JWT", "Vercel", "Render"],
+  liveUrl: "https://ai-resume-job-platform.vercel.app/",
+  githubUrl: "",
+  image: "/Airesumeplatform.png",
+  highlight: "AI · Resume Screening · Job Matching",
+  color: "#7c6af7",
+ },
 ];
