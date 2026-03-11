@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: #080b10;
+  color: #e2eaf4;
+  font-family: 'Syne', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+::selection { background: #3b9eff; color: #000; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #080b10; }
+::-webkit-scrollbar-thumb { background: #3b9eff; border-radius: 2px; }
+a { color: inherit; text-decoration: none; }
+
+/* Responsive navbar */
+@media (max-width: 768px) {
+  .nav-desktop { display: none !important; }
+  .nav-hamburger { display: flex !important; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse-dot {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,229,160,0.4); }
+  50%     { box-shadow: 0 0 0 6px rgba(0,229,160,0); }
+}
+@keyframes barGrow {
+  from { width: 0; }
+  to   { width: var(--bar-target); }
+}
+
+.animate-fade-up { animation: fadeUp 0.7s ease both; }
+.animate-fade-in { animation: fadeIn 0.4s ease both; }
+.dot-pulse       { animation: pulse-dot 2s ease infinite; }
+
+.bar-fill {
+  height: 100%;
+  width: var(--bar-target);
+  background: linear-gradient(90deg, #3b9eff, #00e5a0);
+  border-radius: 2px;
+  animation: barGrow 1.2s cubic-bezier(0.25,1,0.5,1) 0.3s both;
+}
+
+/* Shared section wrapper */
+.page-container {
+  min-height: 100vh;
+  padding-top: 8rem;
+  padding-bottom: 6rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* Shared section label */
+.sec-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #00e5a0;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+/* Shared tag pill */
+.tag-pill {
+  display: inline-block;
+  background: rgba(59,158,255,0.08);
+  border: 1px solid rgba(59,158,255,0.2);
+  color: #3b9eff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 3px;
+}
+
+/* Card base */
+.card {
+  background: #0d1117;
+  border: 1px solid #1f2d3d;
+  border-radius: 10px;
+}
